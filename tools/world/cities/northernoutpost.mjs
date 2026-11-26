@@ -18,7 +18,7 @@
 //   Armourer Tolk (arms), at the forge              1519,64, shop 1518,64
 //   Fort Guards inside the gate                     1508,58 and 1510,58
 //   Fort Soldiers: one off duty in the barracks, one at the campfire
-//   Scout Wenna, outside the gate                   1512,55
+//   Scout Halla, outside the gate                   1512,55
 //
 // Every building stands at least two squares clear of the walls, the
 // towers and each other, so the whole yard can be walked round. (The
@@ -33,7 +33,7 @@
 const SNOW = 109;
 const OLD_FORT = [59, 58, 62, 63, 40, 24, 23, 20, 158, 159];
 const VANE = 'Knight-Commander Vane', BRASK = 'Sergeant Brask', ILSE = 'Quartermaster Ilse';
-const TOLK = 'Armourer Tolk', WENNA = 'Scout Wenna', GUARD = 'Fort Guard', SOLDIER = 'Fort Soldier';
+const TOLK = 'Armourer Tolk', HALLA = 'Scout Halla', GUARD = 'Fort Guard', SOLDIER = 'Fort Soldier';
 
 const ask = (label, reply) => ({ label, reply, effects: [] });
 const bye = ask('Farewell', 'Keep warm.');
@@ -54,7 +54,7 @@ const ILSE_DLG = talk('Stores. Stand in front of me and open the Shop tab.', [
 const TOLK_DLG = talk('Steel\'s dear up here. So\'s warmth. Buying?', [
   ask('The forge?', 'Warmest room in the fort. Don\'t tell the Commander.'),
 ]);
-const WENNA_DLG = talk('Quiet. Listen. ...Nothing. Good.', [
+const HALLA_DLG = talk('Quiet. Listen. ...Nothing. Good.', [
   ask('Out there?', 'North-east, by the frozen water, something walks in old armour. It doesn\'t feel the cold.'),
   ask('Kingshaven?', 'South. A long way south.'),
 ]);
@@ -80,6 +80,7 @@ export default {
   build(p) {
     const at = (x, y) => [x - 1494, y - 53];
     for (const [name, x, y] of OLD_PROPS) p.dropProp(name, ...at(x, y));
+    p.dropProp('Scout Wenna', ...at(1512, 55)); // renamed Scout Halla 2026-11-26 (Wenna is taken)
 
     // The first version's road and its old gate approach go back to snow;
     // the new road runs from the sign to the new gate.
@@ -130,7 +131,7 @@ export default {
     p.merchant(...at(1516, 63), ['ale', 'water', 'sandwich', 'full waterskin', 'minor healing potion', 'healing potion'], 'Ilse\'s Stores');
     npc(TOLK, 'Villager Man', 'Armourer Tolk, soot to the elbows, the only warm man in the fort.', 1519, 64, TOLK_DLG);
     p.merchant(...at(1518, 64), ['short sword', 'iron sword', 'war axe', 'bronze shield', 'iron shield', 'bronze helmet', 'bronze suit', 'leather gloves', 'leather leggings'], 'Tolk\'s Forge');
-    npc(WENNA, 'Woman', 'Scout Wenna, white furs over leather, eyes on the horizon.', 1512, 55, WENNA_DLG);
+    npc(HALLA, 'Woman', 'Scout Halla, white furs over leather, eyes on the horizon.', 1512, 55, HALLA_DLG);
     npc(GUARD, 'Guard', 'A soldier of the Northern Outpost, frost in his beard.', 1508, 58, GUARD_DLG);
     p.prop(GUARD, ...at(1510, 58));
     npc(SOLDIER, 'Guard', 'A soldier of the Northern Outpost, off duty and cold anyway.', 1501, 64, SOLDIER_DLG);

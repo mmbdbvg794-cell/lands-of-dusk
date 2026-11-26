@@ -3347,7 +3347,8 @@ future-ideas notes. `CHANGELOG.md` is the player-facing log (repo only, not serv
   at 1518,64 (short/iron sword, war axe, bronze/iron shield, bronze helmet
   and suit, leather gloves/leggings), two Fort Guards inside the gate
   (1508/1510,58), Fort Soldiers in the barracks (1501,64) and at the
-  campfire (1507,66), Scout Wenna outside the gate (1512,55; her rumour:
+  campfire (1507,66), Scout Halla outside the gate (1512,55; first named Wenna, renamed 17:04
+  because a Wenna NPC exists; old files in backups/scout-wenna-20261126; her rumour:
   something in old armour by the frozen water to the north-east, i.e. the
   Skeleton knights and Water Shades at 1513-1514, 41-48).
 - Installed with tools/golive_northernoutpost.sh (backup backups/city-
