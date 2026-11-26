@@ -1,6 +1,7 @@
 // The Northern Outpost: a stone fort on the snowfield at the top of the
 // world, south of flan's "Northern Outpost" sign (1496,54). Built by
-// tools/world/city.mjs. Structure only: no NPCs, shops or monsters yet.
+// tools/world/city.mjs. Garrisoned 2026-11-26: the King's soldiers, two
+// shops, rumours only (no quests). No monsters added.
 //
 //   the fort's walls                          1494-1524, 57-77
 //   the gate, in the north wall, facing the sign   1509,57
@@ -9,6 +10,15 @@
 //   storehouse and forge (north-east): forge, anvil, barrels, chest
 //   the keep (south): the commander's bed, a chair, a chest
 //   the yard: a campfire and a well; a packed-earth road from the sign
+//
+// The garrison (humans of Kingshaven):
+//   Knight-Commander Vane, in the keep             1511,71
+//   Sergeant Brask, drilling in the yard            1511,62
+//   Quartermaster Ilse (stores), storehouse         1516,62, shop 1516,63
+//   Armourer Tolk (arms), at the forge              1519,64, shop 1518,64
+//   Fort Guards inside the gate                     1508,58 and 1510,58
+//   Fort Soldiers: one off duty in the barracks, one at the campfire
+//   Scout Wenna, outside the gate                   1512,55
 //
 // Every building stands at least two squares clear of the walls, the
 // towers and each other, so the whole yard can be walked round. (The
@@ -22,6 +32,39 @@
 // 1513-1514, 41-48 are outside it, to the north-east, and stay.
 const SNOW = 109;
 const OLD_FORT = [59, 58, 62, 63, 40, 24, 23, 20, 158, 159];
+const VANE = 'Knight-Commander Vane', BRASK = 'Sergeant Brask', ILSE = 'Quartermaster Ilse';
+const TOLK = 'Armourer Tolk', WENNA = 'Scout Wenna', GUARD = 'Fort Guard', SOLDIER = 'Fort Soldier';
+
+const ask = (label, reply) => ({ label, reply, effects: [] });
+const bye = ask('Farewell', 'Keep warm.');
+const talk = (text, answers) => ({ shouts: [], stages: [{ when: { kind: 'always', value: '' }, says: text, answers: [...answers, bye] }] });
+
+const VANE_DLG = talk('You came a long way to see snow. Speak.', [
+  ask('This fort?', 'The King\'s furthest post. We watch the north so Kingshaven needn\'t.'),
+  ask('The north?', 'Ice, then more ice. What lives past it, I\'d like to know too.'),
+  ask('Supplies?', 'Ilse keeps the stores. Tolk keeps the steel sharp.'),
+]);
+const BRASK_DLG = talk('Stand up straight when you talk to me. Better.', [
+  ask('Drill?', 'Twice a day, snow or no snow. Cold hands drop swords.'),
+  ask('Recruits?', 'The King sends boys. The cold sends back soldiers.'),
+]);
+const ILSE_DLG = talk('Stores. Stand in front of me and open the Shop tab.', [
+  ask('The cold?', 'Eat, drink, sleep near the fire. That\'s the whole secret.'),
+]);
+const TOLK_DLG = talk('Steel\'s dear up here. So\'s warmth. Buying?', [
+  ask('The forge?', 'Warmest room in the fort. Don\'t tell the Commander.'),
+]);
+const WENNA_DLG = talk('Quiet. Listen. ...Nothing. Good.', [
+  ask('Out there?', 'North-east, by the frozen water, something walks in old armour. It doesn\'t feel the cold.'),
+  ask('Kingshaven?', 'South. A long way south.'),
+]);
+const GUARD_DLG = talk('State your business. ...Fine. In you go.', [
+  ask('Trouble?', 'Things come down off the ice at night. We send them back.'),
+]);
+const SOLDIER_DLG = talk('Off duty. Unless you brought something hot.', [
+  ask('Long posting?', 'Two winters. Up here it\'s all one winter.'),
+]);
+
 const OLD_PROPS = [
   ['bed', 1496, 61], ['bed', 1496, 62], ['bed', 1496, 63], ['bed', 1496, 64], ['chest', 1499, 61],
   ['forge', 1516, 61], ['anvil', 1515, 61], ['barrel', 1516, 64], ['barrel', 1515, 64], ['chest', 1513, 64],
@@ -78,5 +121,19 @@ export default {
     p.path([at(1509, 58), at(1509, 68)], 'e');
     p.prop('campfire', ...at(1506, 67));
     p.prop('well', ...at(1512, 67));
+
+    // The garrison.
+    const npc = (name, look, desc, x, y, dlg) => p.npc({ name, look, desc, x: x - 1494, y: y - 53, dlg });
+    npc(VANE, 'Royal Guard', 'Knight-Commander Vane, grey at the temples, a fur over his plate.', 1511, 71, VANE_DLG);
+    npc(BRASK, 'Guard', 'Sergeant Brask, broad as a door, breath steaming.', 1511, 62, BRASK_DLG);
+    npc(ILSE, 'Villager Woman', 'Quartermaster Ilse, a tally slate in her mittened hand.', 1516, 62, ILSE_DLG);
+    p.merchant(...at(1516, 63), ['ale', 'water', 'sandwich', 'full waterskin', 'minor healing potion', 'healing potion'], 'Ilse\'s Stores');
+    npc(TOLK, 'Villager Man', 'Armourer Tolk, soot to the elbows, the only warm man in the fort.', 1519, 64, TOLK_DLG);
+    p.merchant(...at(1518, 64), ['short sword', 'iron sword', 'war axe', 'bronze shield', 'iron shield', 'bronze helmet', 'bronze suit', 'leather gloves', 'leather leggings'], 'Tolk\'s Forge');
+    npc(WENNA, 'Woman', 'Scout Wenna, white furs over leather, eyes on the horizon.', 1512, 55, WENNA_DLG);
+    npc(GUARD, 'Guard', 'A soldier of the Northern Outpost, frost in his beard.', 1508, 58, GUARD_DLG);
+    p.prop(GUARD, ...at(1510, 58));
+    npc(SOLDIER, 'Guard', 'A soldier of the Northern Outpost, off duty and cold anyway.', 1501, 64, SOLDIER_DLG);
+    p.prop(SOLDIER, ...at(1507, 66));
   },
 };

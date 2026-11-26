@@ -3335,3 +3335,24 @@ future-ideas notes. `CHANGELOG.md` is the player-facing log (repo only, not serv
   target=_blank; test/musiccredits.test.py, and deploy.sh runs
   test/*.test.py too. Backup of the old page/json:
   ~/DuskRPG/backups/credits-20261125-205409.
+
+## 2026-11-26 16:55: Northern Outpost garrison (LIVE, restart from host)
+
+- tools/world/cities/northernoutpost.mjs now staffs the fort with the
+  King's soldiers (humans of Kingshaven), rumours only, no quests or mobs:
+  Knight-Commander Vane in the keep (1511,71; plate via "knight"),
+  Sergeant Brask in the yard (1511,62), Quartermaster Ilse (1516,62) with
+  "Ilse's Stores" at 1516,63 (ale, water, sandwich, full waterskin, minor/
+  healing potion), Armourer Tolk at the forge (1519,64) with "Tolk's Forge"
+  at 1518,64 (short/iron sword, war axe, bronze/iron shield, bronze helmet
+  and suit, leather gloves/leggings), two Fort Guards inside the gate
+  (1508/1510,58), Fort Soldiers in the barracks (1501,64) and at the
+  campfire (1507,66), Scout Wenna outside the gate (1512,55; her rumour:
+  something in old armour by the frozen water to the north-east, i.e. the
+  Skeleton knights and Water Shades at 1513-1514, 41-48).
+- Installed with tools/golive_northernoutpost.sh (backup backups/city-
+  northern-outpost-20261126-165538): 9 props, 2 shops, 21 files, no map
+  change. Not tried on scratch; every NPC/shop square checked as floor or
+  snow on live's map before install.
+- Seen in the log, older than this (since 2026-11-19 at least): "Error
+  reading unholy ghost's player file: NumberFormatException '1,000'".
