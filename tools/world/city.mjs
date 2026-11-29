@@ -54,7 +54,7 @@ export const LEGEND = {
   'L': 108,  // lava (not walkable)
   'u': 106,  // stairs
   'U': 107,
-  'i': 24,   // torch on a stone wall
+  'i': 24,   // wall torch: the one for its wall (torchFor below; 24 on rubble)
   // The swamp (tools/server/swamptiles.py).
   'q': 168,  // swamp mud
   'Q': 169,  // marsh
@@ -185,6 +185,28 @@ class Plan {
   }
 }
 
+// A wall torch ('i') takes the torch tile made for the wall it stands in
+// (tools/server/torchwalls.py): 24 is the torch on rubble (tile 11), so on
+// a stone wall ('S', 59) it showed as a rubble patch. Look along each
+// direction, past doors and other torches, to the first other square; if
+// exactly one kind of wall is found, use its torch, else 24.
+// `at(dx, dy)` gives the plan's character (or tile number) that far away.
+export const TORCH_ON = { 11: 24, 59: 160, 58: 161, 98: 162, 97: 163, 60: 164, 62: 165, 101: 166, 49: 167 };
+const IN_WALL_RUN = new Set(['i', 'D', '<', '>', 24, 23, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167]);
+export function torchFor(at) {
+  const walls = new Set();
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+    for (let k = 1; k <= 5; k++) {
+      const ch = at(dx * k, dy * k);
+      if (IN_WALL_RUN.has(ch)) continue;
+      const t = typeof ch === 'number' ? ch : LEGEND[ch];
+      if (t in TORCH_ON) walls.add(t);
+      break;
+    }
+  }
+  return walls.size === 1 ? TORCH_ON[[...walls][0]] : 24;
+}
+
 // Fits path pieces and pond shores to their neighbours, and turns the
 // grid into tile numbers (null where the map is kept).
 function tiles(plan, seed) {
@@ -196,6 +218,7 @@ function tiles(plan, seed) {
     if (typeof ch === 'number') { out[y][x] = ch; continue; }
     if (ch === 'T') { out[y][x] = TREES[Math.floor(r() * TREES.length)]; continue; }
     if (ch === 'Y') { out[y][x] = GOLDEN[Math.floor(r() * GOLDEN.length)]; continue; }
+    if (ch === 'i') { out[y][x] = torchFor((dx, dy) => plan.at(x + dx, y + dy)); continue; }
     if (ch === '.') {
       const j = (dx, dy) => JOINS_PATH.has(plan.at(x + dx, y + dy));
       const n = j(0, -1), s = j(0, 1), e = j(1, 0), w = j(-1, 0);

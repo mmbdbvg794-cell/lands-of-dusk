@@ -3357,3 +3357,20 @@ future-ideas notes. `CHANGELOG.md` is the player-facing log (repo only, not serv
   snow on live's map before install.
 - Seen in the log, older than this (since 2026-11-19 at least): "Error
   reading unholy ghost's player file: NumberFormatException '1,000'".
+
+## 2026-11-29: torches in square grey walls (map swapped; NEEDS A RESTART)
+
+- Tile 24 (torch) is drawn on the rubble wall 11; in a square grey wall it
+  showed a rubble patch. The torches made for the other walls already
+  exist (160-167, torchwalls.py, 2026-10-06): no new tile.
+- tools/server/fix_torch_walls.py <shortmap> [--apply]: a 24 whose wall
+  (looking past doors and torches in all four directions) is one square
+  grey wall becomes 160 (59), 161 (58) or 162 (98) (163 for 97: none).
+  Applied to live ~/DuskRPG/shortmap 23:45: 61 squares (29 -> 160, 26 ->
+  162, 6 -> 161); corners with rubble on one side and 2 squares between
+  58 and 97 left alone. Map committed first in ~/DuskRPG: af53926.
+- tools/world/city.mjs: 'i' now gives torchFor(...) (same rule, from
+  TORCH_ON, which equals lights.mjs's), so rebuilds keep it.
+  test/citytorch.test.mjs. Northern Outpost rebuild: 0 squares change.
+- Roll back: in ~/DuskRPG, `git show af53926:shortmap > shortmap`, then
+  restart (no god save in between).
