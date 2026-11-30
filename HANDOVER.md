@@ -3358,7 +3358,7 @@ future-ideas notes. `CHANGELOG.md` is the player-facing log (repo only, not serv
 - Seen in the log, older than this (since 2026-11-19 at least): "Error
   reading unholy ghost's player file: NumberFormatException '1,000'".
 
-## 2026-11-29: torches in square grey walls (map swapped; NEEDS A RESTART)
+## 2026-11-29: torches in square grey walls (LIVE after the 2026-11-30 restart; flan checked the outpost)
 
 - Tile 24 (torch) is drawn on the rubble wall 11; in a square grey wall it
   showed a rubble patch. The torches made for the other walls already
