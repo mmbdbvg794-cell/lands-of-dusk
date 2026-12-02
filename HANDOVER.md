@@ -3374,3 +3374,17 @@ future-ideas notes. `CHANGELOG.md` is the player-facing log (repo only, not serv
   test/citytorch.test.mjs. Northern Outpost rebuild: 0 squares change.
 - Roll back: in ~/DuskRPG, `git show af53926:shortmap > shortmap`, then
   restart (no god save in between).
+
+## 2026-12-02: housekeeping
+
+- ~/DuskRPG (the world's own git repo, local only): snapshot df1d05a
+  commits the 126 changes made since the initial commit (precheck: 4
+  secret hits, all false positives: code reading the key file, a comment,
+  a your_token_here placeholder). Commit world changes there as they go live.
+- defMobs/unholy ghost maxhp 1,000 -> 1000 and defMobs/ultima 20,000 ->
+  20000 (6f7841d): the server logged "Error reading unholy ghost's player
+  file" at every start. Live at the next restart. Left as they were: the
+  ghost's other odd keys (maxsp, int, grouprealtion, faction "unholy gost"),
+  which the server ignores; fixing them would change its stats.
+- Still missing on duskserver: art/rendered/mob-bug.png and mob-mole.png
+  (to be rendered on the Windows PC); bugs and moles keep the old art.
