@@ -3388,3 +3388,12 @@ future-ideas notes. `CHANGELOG.md` is the player-facing log (repo only, not serv
   which the server ignores; fixing them would change its stats.
 - Still missing on duskserver: art/rendered/mob-bug.png and mob-mole.png
   (to be rendered on the Windows PC); bugs and moles keep the old art.
+
+## 2026-12-06 17:00: snow creatures round the Northern Outpost (LIVE)
+
+- northernoutpost.mjs: 14 mobs on the snowfield, all on open snow/stony
+  ground: frost wolf packs of 3 at 1470,60 / 1489,91 / 1541,47 (20-35
+  squares out), frost bears at 1475,49, 1550,55, 1452,105, two ice
+  skeletons at 1445,47 and 1448,49. golive_northernoutpost.sh (backup
+  backups/city-northern-outpost-20261206-170047); the same restart made the
+  unholy ghost / ultima fixes live (no read error at start).

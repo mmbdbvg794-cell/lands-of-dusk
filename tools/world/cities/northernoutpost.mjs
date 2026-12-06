@@ -1,7 +1,7 @@
 // The Northern Outpost: a stone fort on the snowfield at the top of the
 // world, south of flan's "Northern Outpost" sign (1496,54). Built by
 // tools/world/city.mjs. Garrisoned 2026-11-26: the King's soldiers, two
-// shops, rumours only (no quests). No monsters added.
+// shops, rumours only (no quests). Snow creatures 2026-12-05 (below).
 //
 //   the fort's walls                          1494-1524, 57-77
 //   the gate, in the north wall, facing the sign   1509,57
@@ -19,6 +19,13 @@
 //   Fort Guards inside the gate                     1508,58 and 1510,58
 //   Fort Soldiers: one off duty in the barracks, one at the campfire
 //   Scout Halla, outside the gate                   1512,55
+//
+// The snowfield round it (2026-12-05), weakest nearest:
+//   frost wolves (28 HP), packs of three 20-35 squares out: west (1470,60),
+//     south (1489,91) and east (1541,47)
+//   frost bears (80 HP), alone, further: 1475,49, 1550,55, 1452,105
+//   ice skeletons (125 HP), a pair on the far north-western shore (1446,48)
+// Every one on open snow or stony ground with open squares all round.
 //
 // Every building stands at least two squares clear of the walls, the
 // towers and each other, so the whole yard can be walked round. (The
@@ -136,5 +143,10 @@ export default {
     p.prop(GUARD, ...at(1510, 58));
     npc(SOLDIER, 'Guard', 'A soldier of the Northern Outpost, off duty and cold anyway.', 1501, 64, SOLDIER_DLG);
     p.prop(SOLDIER, ...at(1507, 66));
+
+    // Snow creatures: wolf packs nearest, bears further, skeletons far.
+    for (const [x, y] of [[1470, 58], [1472, 60], [1469, 62], [1489, 92], [1487, 90], [1491, 90], [1540, 45], [1543, 47], [1541, 49]]) p.mob('frost wolf', 1, ...at(x, y));
+    for (const [x, y] of [[1475, 49], [1550, 55], [1452, 105]]) p.mob('frost bear', 1, ...at(x, y));
+    for (const [x, y] of [[1445, 47], [1448, 49]]) p.mob('ice skeleton', 1, ...at(x, y));
   },
 };
