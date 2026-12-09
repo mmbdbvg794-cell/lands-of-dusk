@@ -96,7 +96,7 @@ deposit box just for you. Stand next to one:
 
 MINING
 ------
-Buy a mining pick from a smith (Brann in Kingshaven, the Izaru Mine Shop,
+Buy a mining pick from a smith (Osgar in Kingshaven, the Izaru Mine Shop,
 or the stalls by the forges). Find an ore vein: a mound of rock against the
 hills, with lumps of ore in it. Stand next to it and type:
 
@@ -111,7 +111,7 @@ after a few minutes. Mining rises as you dig.
 
 SMITHING
 --------
-Forges and anvils stand in Kingshaven (Brann's shop), Izaru's mine hall,
+Forges and anvils stand in Kingshaven (Osgar's shop), Izaru's mine hall,
 and Ssarakh.
 
   smith             (by a forge or anvil) what you can make there, what it
@@ -159,7 +159,7 @@ tree can be chopped. Stand next to one and type:
 Oak grows near the ferry landings; ash and yew further out; elderwood far
 away. Woodcutting rises as you chop.
 
-Workbenches stand in Kingshaven (Brann's shop), Izaru's mine hall,
+Workbenches stand in Kingshaven (Osgar's shop), Izaru's mine hall,
 Ssarakh, and Caelum's bow shop in Aelindor. With a fletching knife:
 
   fletch            (by a workbench) what you can make there

@@ -298,6 +298,9 @@ export async function build(planPath, mapPath, outDir, { baseProps = {} } = {}) 
     const t = grid[y][x];
     if (t == null) continue;
     const was = map.readUInt16BE(8 + ((x0 + x) * R + y0 + y) * 2);
+    // A torch a lights plan put on this very wall stays (rebuilding the
+    // town mustn't take its night lights away).
+    if (TORCH_ON[t] === was) { grid[y][x] = null; continue; }
     if (was !== t) changes.push([x0 + x, y0 + y, t, was]);
   }
   // Never inside the old 1000 x 1000 world, unless the plan says it may

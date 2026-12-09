@@ -3413,3 +3413,23 @@ future-ideas notes. `CHANGELOG.md` is the player-facing log (repo only, not serv
 - Installed with install_city.py (backups city-*-lights-20261209-012009),
   restart 01:20 from the host, nobody online. The towns' own plans can't
   overwrite the torches (their mayBuild doesn't take torch tiles).
+
+## 2026-12-09 01:44: duplicate NPC first names renamed (LIVE, restart from host)
+
+- Search of every prop, mob and player name for shared first names (like
+  Old Wenna / Scout Wenna). Renamed with tools/server/rename_npc.py (new:
+  spec JSON, moves defProps/talk files and swaps the name inside, props
+  records, extra swaps in other files; backup backups/rename-npc-20261209-014445):
+  - Quartermaster Ilse -> Quartermaster Sigrun (Netmaker Ilse in
+    Kingshaven); Vane's line and the shop name "Sigrun's Stores" too.
+  - Old Fisher Tam -> Old Fisher Fenn (Tam of Firetown is in LORE.md).
+  - Brann the Smith -> Osgar the Smith (Captain Brann, the ferry, stays);
+    also javahelp.txt (live rc/ and repo; only these lines: the repo copy
+    has other unreleased changes), install_crafting comments, a test.
+- Left, reported only: names shared by a friendly prop and a monster
+  (thief, prisoner, couch, Dark Fairy) and mob defs differing only in case
+  (Black dog 57 / black dog 14 spawned; others unused).
+- city.mjs: where the map has the torch for the wall a plan builds there,
+  the torch stays (a town rebuild used to fail on the night-lights
+  torches: "builds over tile 160"). Outpost, Ssarakh, Last Water and
+  Kingshaven plans all build against live with 0 squares changed.

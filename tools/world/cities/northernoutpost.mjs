@@ -14,7 +14,7 @@
 // The garrison (humans of Kingshaven):
 //   Knight-Commander Vane, in the keep             1511,71
 //   Sergeant Brask, drilling in the yard            1511,62
-//   Quartermaster Ilse (stores), storehouse         1516,62, shop 1516,63
+//   Quartermaster Sigrun (stores), storehouse       1516,62, shop 1516,63
 //   Armourer Tolk (arms), at the forge              1519,64, shop 1518,64
 //   Fort Guards inside the gate                     1508,58 and 1510,58
 //   Fort Soldiers: one off duty in the barracks, one at the campfire
@@ -39,7 +39,7 @@
 // 1513-1514, 41-48 are outside it, to the north-east, and stay.
 const SNOW = 109;
 const OLD_FORT = [59, 58, 62, 63, 40, 24, 23, 20, 158, 159];
-const VANE = 'Knight-Commander Vane', BRASK = 'Sergeant Brask', ILSE = 'Quartermaster Ilse';
+const VANE = 'Knight-Commander Vane', BRASK = 'Sergeant Brask', SIGRUN = 'Quartermaster Sigrun';
 const TOLK = 'Armourer Tolk', HALLA = 'Scout Halla', GUARD = 'Fort Guard', SOLDIER = 'Fort Soldier';
 
 const ask = (label, reply) => ({ label, reply, effects: [] });
@@ -49,13 +49,13 @@ const talk = (text, answers) => ({ shouts: [], stages: [{ when: { kind: 'always'
 const VANE_DLG = talk('You came a long way to see snow. Speak.', [
   ask('This fort?', 'The King\'s furthest post. We watch the north so Kingshaven needn\'t.'),
   ask('The north?', 'Ice, then more ice. What lives past it, I\'d like to know too.'),
-  ask('Supplies?', 'Ilse keeps the stores. Tolk keeps the steel sharp.'),
+  ask('Supplies?', 'Sigrun keeps the stores. Tolk keeps the steel sharp.'),
 ]);
 const BRASK_DLG = talk('Stand up straight when you talk to me. Better.', [
   ask('Drill?', 'Twice a day, snow or no snow. Cold hands drop swords.'),
   ask('Recruits?', 'The King sends boys. The cold sends back soldiers.'),
 ]);
-const ILSE_DLG = talk('Stores. Stand in front of me and open the Shop tab.', [
+const SIGRUN_DLG = talk('Stores. Stand in front of me and open the Shop tab.', [
   ask('The cold?', 'Eat, drink, sleep near the fire. That\'s the whole secret.'),
 ]);
 const TOLK_DLG = talk('Steel\'s dear up here. So\'s warmth. Buying?', [
@@ -134,8 +134,8 @@ export default {
     const npc = (name, look, desc, x, y, dlg) => p.npc({ name, look, desc, x: x - 1494, y: y - 53, dlg });
     npc(VANE, 'Royal Guard', 'Knight-Commander Vane, grey at the temples, a fur over his plate.', 1511, 71, VANE_DLG);
     npc(BRASK, 'Guard', 'Sergeant Brask, broad as a door, breath steaming.', 1511, 62, BRASK_DLG);
-    npc(ILSE, 'Villager Woman', 'Quartermaster Ilse, a tally slate in her mittened hand.', 1516, 62, ILSE_DLG);
-    p.merchant(...at(1516, 63), ['ale', 'water', 'sandwich', 'full waterskin', 'minor healing potion', 'healing potion'], 'Ilse\'s Stores');
+    npc(SIGRUN, 'Villager Woman', 'Quartermaster Sigrun, a tally slate in her mittened hand.', 1516, 62, SIGRUN_DLG);
+    p.merchant(...at(1516, 63), ['ale', 'water', 'sandwich', 'full waterskin', 'minor healing potion', 'healing potion'], 'Sigrun\'s Stores');
     npc(TOLK, 'Villager Man', 'Armourer Tolk, soot to the elbows, the only warm man in the fort.', 1519, 64, TOLK_DLG);
     p.merchant(...at(1518, 64), ['short sword', 'iron sword', 'war axe', 'bronze shield', 'iron shield', 'bronze helmet', 'bronze suit', 'leather gloves', 'leather leggings'], 'Tolk\'s Forge');
     npc(HALLA, 'Woman', 'Scout Halla, white furs over leather, eyes on the horizon.', 1512, 55, HALLA_DLG);

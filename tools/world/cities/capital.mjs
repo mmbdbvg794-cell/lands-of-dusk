@@ -257,7 +257,7 @@ export default {
     };
     // North of the plaza: the shop row along the east-west side street.
     shop({ x: 1413, y: 340, door: 's', sign: 'Hammer and Anvil', text: 'Hammer and Anvil', wares: WARES.weapons,
-      who: { name: 'Brann the Smith', look: 'Villager Man', desc: 'Brann the smith, arms like oak boughs.', dlg: SHOP('Steel for sale! Good steel!', 'Swords and axes, forged here. Stand at my counter and open the Shop tab.', [ask('Anything special?', 'The crystal sword: brittle-looking, but it bites. For a price.')]) } });
+      who: { name: 'Osgar the Smith', look: 'Villager Man', desc: 'Osgar the smith, arms like oak boughs.', dlg: SHOP('Steel for sale! Good steel!', 'Swords and axes, forged here. Stand at my counter and open the Shop tab.', [ask('Anything special?', 'The crystal sword: brittle-looking, but it bites. For a price.')]) } });
     shop({ x: 1423, y: 340, door: 's', sign: 'The Iron Shell', text: 'The Iron Shell', wares: WARES.armour,
       who: { name: 'Gerda the Armourer', look: 'Villager Woman', desc: 'Gerda the armourer, a hammer at her belt.', dlg: SHOP('Armour! Leather and bronze!', 'Leather for the road, bronze for the fight. Stand at my counter and see the Shop tab.') } });
     shop({ x: 1440, y: 340, door: 's', sign: 'Royal Armoury', text: 'The Royal Armoury', wares: WARES.royal,
@@ -504,7 +504,7 @@ export default {
       PR('bed', x + 1, y + 1);
       if (who) NPC({ ...who, x: x + 3, y: y + 2 });
     };
-    hut(1452, 408, ['s', 3], { name: 'Old Fisher Tam', look: 'hermit', desc: 'Tam, mending nets on his doorstep.', dlg: talk('Forty years I\'ve fished this shore, since the ships came. The fish get smaller and the stories get bigger.') });
+    hut(1452, 408, ['s', 3], { name: 'Old Fisher Fenn', look: 'hermit', desc: 'Fenn, mending nets on his doorstep.', dlg: talk('Forty years I\'ve fished this shore, since the ships came. The fish get smaller and the stories get bigger.') });
     hut(1459, 411, ['s', 3]);
     hut(1466, 414, ['s', 3], { name: 'Netmaker Ilse', look: 'Villager Woman', desc: 'Ilse the netmaker.', dlg: talk('A good net catches fish. A great net catches gossip.') });
     hut(1472, 419, ['w', 2]);

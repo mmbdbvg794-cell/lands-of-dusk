@@ -157,7 +157,7 @@ fletching|65|elderwood bow|4 elderwood log
 """
 # A forge, an anvil and (where there's no shop already) a stall, by town.
 STATIONS = [
-    # Kingshaven: behind Brann the Smith's counter; his shop sells the tools.
+    # Kingshaven: behind Osgar the Smith's counter; his shop sells the tools.
     {"forge": (1419, 341), "anvil": (1415, 341), "sell_at": (1417, 343)},
     # Izaru's mine hall; the Mine Shop sells the tools.
     {"forge": (435, 78), "anvil": (437, 78), "sell_at": (440, 71)},
@@ -179,7 +179,7 @@ DROP_STALLS = [(1298, 964), (129, 379)]
 # Workbenches (fletching): by three of the forges, and in Caelum's bow
 # shop in Aelindor, whose counter sells the knife and axe.
 BENCHES = [
-    {"bench": (1416, 341)},  # Kingshaven: behind Brann's counter
+    {"bench": (1416, 341)},  # Kingshaven: behind Osgar's counter
     {"bench": (439, 78)},  # Izaru's mine hall
     {"bench": (1685, 939)},  # Ssarakh, by the forge
     {"bench": (447, 1254), "sell_at": (449, 1252)},  # Aelindor: behind Caelum's counter

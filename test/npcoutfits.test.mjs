@@ -146,11 +146,11 @@ assert.equal(npcOutfit('Ssuli the Trader', at(794, 1529, 'lizardfolk')).look, 6,
 assert.ok(names(npcOutfit('Ssuli the Trader', at(794, 1529, 'lizardfolk'))).includes('npc-belt'), 'traders: a belt');
 assert.equal(npcOutfit('Cobb the Grocer', at(1440, 352)).look, 0, 'elsewhere: human');
 assert.equal(npcOutfit('Cobb the Grocer', at(5000, 5000)).look, 0, 'unknown place: human');
-assert.ok(names(npcOutfit('Brann the Smith', at(1440, 352))).includes('npc-apron'), 'smith: apron');
+assert.ok(names(npcOutfit('Osgar the Smith', at(1440, 352))).includes('npc-apron'), 'smith: apron');
 assert.ok(npcFemale('Matron Xalyth'), 'Matron Xalyth: female');
 assert.equal(npcOutfit('Matron Xalyth', at(1345, 895)).look, 10, 'Matron Xalyth: drow woman');
 assert.ok(npcFemale('Herb Wife Agna') && npcFemale('Bertha of Kingshaven') && npcFemale('Smith\'s Widow Orla'), 'female names and titles');
-assert.ok(!npcFemale('Brann the Smith') && !npcFemale('Captain Hale'), 'default male');
+assert.ok(!npcFemale('Osgar the Smith') && !npcFemale('Captain Hale'), 'default male');
 assert.ok(!npcFemale('Kit of Kingshaven', at(0, 0, 'villager man')), 'the look wins over the name');
 assert.equal(npcRace('Herbalist Linnet', at(1440, 352, 'woman')), 'human');
 assert.ok(names(npcOutfit('Smith\'s Widow Orla', at(1440, 352))).includes('npc-hood'), 'widow: cloak and hood, not an apron');
