@@ -3397,3 +3397,19 @@ future-ideas notes. `CHANGELOG.md` is the player-facing log (repo only, not serv
   skeletons at 1445,47 and 1448,49. golive_northernoutpost.sh (backup
   backups/city-northern-outpost-20261206-170047); the same restart made the
   unholy ghost / ultima fixes live (no read error at start).
+
+## 2026-12-09 01:20: night lights for Ssarakh, Last Water, the Northern Outpost (LIVE)
+
+- Every town plan's box checked for lights: the old world, Kingshaven,
+  Aelindor, Velkarath, Greystone etc. were lit (Oct); these three weren't.
+- tools/world/lights.mjs: WALK now has the swamp's mud, marsh, reeds and
+  boardwalk (168, 169, 172, 173), so walls facing them get torches;
+  findLights/lightsPlan take `paved` (the tiles a lamp may stand on).
+- cities/lights-ssarakh.mjs: 10 torches on the stilt houses, 6 braziers on
+  the boardwalks (paved [173], clear 1). lights-lastwater.mjs: 6 torches
+  (north wall inside, Amsel's house), 4 braziers on the earth street.
+  lights-northernoutpost.mjs: 8 torches (north wall inside, barracks,
+  storehouse, keep). South walls' outer faces left dark (desert, snow).
+- Installed with install_city.py (backups city-*-lights-20261209-012009),
+  restart 01:20 from the host, nobody online. The towns' own plans can't
+  overwrite the torches (their mayBuild doesn't take torch tiles).

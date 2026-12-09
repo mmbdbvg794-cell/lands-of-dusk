@@ -24,7 +24,8 @@ import { dirname, join } from 'node:path';
 
 export const TORCH_ON = { 11: 24, 59: 160, 58: 161, 98: 162, 97: 163, 60: 164, 62: 165, 101: 166, 49: 167 };
 const TORCHES = new Set([24, 160, 161, 162, 163, 164, 165, 166, 167]);
-const WALK = new Set([1, 20, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 105, 109, 122, 126, 127, 128, 129, 137, 138, 139, 140, 141, 142, 149, 150]);
+const WALK = new Set([1, 20, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 105, 109, 122, 126, 127, 128, 129, 137, 138, 139, 140, 141, 142, 149, 150,
+  168, 169, 172, 173]); // and the swamp's mud, marsh, reeds and boardwalk (tools/server/swamptiles.py)
 const DOORS = new Set([23, 158, 159]);
 // Where a lamp may stand: streets and squares (path pieces 28-34, plazas,
 // mosaic) and Velkarath's dark stone (20): not grass, fields, or the
@@ -60,7 +61,7 @@ function taken(dir) {
 }
 
 // What to light in a box of the map: { torches: [[x, y, tile]], lamps: [[x, y]] }.
-export function findLights(mapPath, { box: [x0, y0, x1, y1], walls = Object.keys(TORCH_ON).map(Number), lamps = true, maxLamps = 40, skip = [], clear = 2 }) {
+export function findLights(mapPath, { box: [x0, y0, x1, y1], walls = Object.keys(TORCH_ON).map(Number), lamps = true, maxLamps = 40, skip = [], clear = 2, paved = PAVED }) {
   const { at } = readMap(mapPath);
   const busy = taken(dirname(mapPath));
   const out = (x, y) => skip.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
@@ -80,7 +81,7 @@ export function findLights(mapPath, { box: [x0, y0, x1, y1], walls = Object.keys
   const lampsAt = [];
   if (lamps) {
     for (let y = y0; y <= y1 && lampsAt.length < maxLamps; y++) for (let x = x0; x <= x1 && lampsAt.length < maxLamps; x++) {
-      if (!PAVED.has(at(x, y)) || busy.has(`${x},${y}`) || out(x, y)) continue;
+      if (!paved.has(at(x, y)) || busy.has(`${x},${y}`) || out(x, y)) continue;
       let open = true;
       for (let dx = -clear; dx <= clear && open; dx++) for (let dy = -clear; dy <= clear && open; dy++) if (!WALK.has(at(x + dx, y + dy)) && !DOORS.has(at(x + dx, y + dy))) open = false;
       for (let dx = -clear; dx <= clear && open; dx++) for (let dy = -clear; dy <= clear && open; dy++) if (DOORS.has(at(x + dx, y + dy)) || busy.has(`${x + dx},${y + dy}`)) open = false;
@@ -100,7 +101,9 @@ const PROP_FILES = {
 
 // A plan for tools/world/city.mjs. lamp: the prop for the open squares
 // ('lamp post' or 'brazier', or null for none); campfires: [[x, y]].
-export function lightsPlan({ name, box, lampBox = box, lamp = 'lamp post', campfires = [], extra = [], maxLamps = 40, walls, skip = [], clear = 2 }) {
+// paved: the tiles a lamp may stand on (PAVED unless the plan says, e.g.
+// the swamp's boardwalk).
+export function lightsPlan({ name, box, lampBox = box, lamp = 'lamp post', campfires = [], extra = [], maxLamps = 40, walls, skip = [], clear = 2, paved }) {
   // The plan covers the box and every campfire (torches are only looked for
   // in the box, lamps only in lampBox).
   const xs = [box[0], box[2], ...campfires.map((c) => c[0]), ...extra.map((e) => e[1])];
@@ -118,7 +121,7 @@ export function lightsPlan({ name, box, lampBox = box, lamp = 'lamp post', campf
     build(p) {
       const mapPath = process.argv[3];
       const { torches } = findLights(mapPath, { box, lamps: false, walls, skip });
-      const { lamps } = lamp ? findLights(mapPath, { box: lampBox, lamps: true, maxLamps, walls: [], skip, clear }) : { lamps: [] };
+      const { lamps } = lamp ? findLights(mapPath, { box: lampBox, lamps: true, maxLamps, walls: [], skip, clear, ...(paved ? { paved: new Set(paved) } : {}) }) : { lamps: [] };
       for (const [x, y, tile] of torches) p.tileNumber(x - x0, y - y0, tile);
       for (const [file, text] of Object.entries(PROP_FILES)) p.file(`defProps/${file}`, text);
       for (const [x, y] of lamps) p.prop(lamp, x - x0, y - y0);
