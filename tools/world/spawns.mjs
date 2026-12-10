@@ -50,9 +50,9 @@ const LIVES = {
   // Every one has a picture that fits (sprites.png, or a Painted family by
   // name, tools/paintart/bestiary.js): no sapling (a slot machine) or
   // pictureless Forest Ogre, Blizzardo and Ice demon.
-  woods: { 1: ['sprite', 'dhouly'], 2: ['Black dog', 'wolf', 'cat'], 3: ['grizzly', 'Hound', 'stalker'], 4: ['Tree Wolf', 'Forest Soldier', 'dark fairy'] },
-  autumn: { 1: ['sprite', 'dhouly'], 2: ['wolf', 'Black dog'], 3: ['Hound', 'grizzly'], 4: ['Tree Wolf', 'Forest Soldier'] },
-  plains: { 1: ['sprite', 'Lizard', 'dhouly'], 2: ['Black dog', 'wolf', 'green blob'], 3: ['Bug', 'kobold', 'Imp'], 4: ['Gladiator', 'Imp', 'stalfos'] },
+  woods: { 1: ['sprite', 'dhouly'], 2: ['black dog', 'wolf', 'cat'], 3: ['grizzly', 'Hound', 'stalker'], 4: ['Tree Wolf', 'Forest Soldier', 'dark fairy'] },
+  autumn: { 1: ['sprite', 'dhouly'], 2: ['wolf', 'black dog'], 3: ['Hound', 'grizzly'], 4: ['Tree Wolf', 'Forest Soldier'] },
+  plains: { 1: ['sprite', 'Lizard', 'dhouly'], 2: ['black dog', 'wolf', 'green blob'], 3: ['Bug', 'kobold', 'Imp'], 4: ['Gladiator', 'Imp', 'stalfos'] },
   desert: { 1: ['Lizard'], 2: ['Mole', 'green blob'], 3: ['Lizard Axeman', 'lizard axewarrior', 'Bug'], 4: ['Scorpion', 'Stone lizard', 'Wurm'] },
   beach: { 1: ['octopus'], 2: ['slimer', 'blob'], 3: ['squid', 'blob'], 4: ['alligator', 'Water Shade'] },
   snow: { 1: ['icedemon'], 2: ['ice giant'], 3: ['ghost', 'ice giant'], 4: ['Skeleton knight', 'Water Shade', 'stalfos'] },

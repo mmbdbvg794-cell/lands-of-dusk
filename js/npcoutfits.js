@@ -230,7 +230,7 @@ function dressNpc(name, where = null) {
     }
     return { look: DUERGAR_LOOK, layers };
   }
-  if (/\bprisoners?\b/.test(n) || /\bprisoner\b/.test(seen)) {
+  if (/\b(prisoners?|convicts?)\b/.test(n) || /\bprisoner\b/.test(seen)) {
     // ragged and barefoot, wherever they're held: human
     wear('npc-trousers', pick(['#5a5650', '#4a4038', '#6a6258'], 'legs'));
     wear('npc-shirt', pick(['#7a7468', '#6a5a48', '#8a8274'], 'shirt'));
@@ -303,7 +303,7 @@ function dressNpc(name, where = null) {
     hunter();
     return { look, layers };
   }
-  if (/thief|stalker|assassin/.test(n)) {
+  if (/thief|stalker|assassin|henchm[ae]n/.test(n)) {
     wear('npc-boots', '#2a2420');
     wear('legs-cloth', '#2a2a2e');
     wear('npc-tunic', '#2a2a2e');

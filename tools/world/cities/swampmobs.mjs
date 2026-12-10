@@ -45,7 +45,7 @@ const KEEP_OUT = [
   [1840, 984, 1918, 1032], // the Hatching Pools
 ];
 // Old spawns that don't belong in a swamp (slimes and blobs stay).
-const UNFIT = new Set(['wolf', 'Black dog', 'Mole', 'Bug', 'Hound', 'stalker', 'lizard axewarrior', 'Lizard Axeman']);
+const UNFIT = new Set(['wolf', 'black dog', 'Black dog', 'Mole', 'Bug', 'Hound', 'stalker', 'lizard axewarrior', 'Lizard Axeman']);
 const WALK = new Set([1, 20, 23, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 106, 109, 122, 126, 127, 128, 129, 149, 150, 158, 159, 168, 169, 172, 173]);
 const SPACING = 18; // squares between dens, at least
 

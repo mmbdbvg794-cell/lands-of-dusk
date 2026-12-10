@@ -3433,3 +3433,28 @@ future-ideas notes. `CHANGELOG.md` is the player-facing log (repo only, not serv
   the torch stays (a town rebuild used to fail on the night-lights
   torches: "builds over tile 160"). Outpost, Ssarakh, Last Water and
   Kingshaven plans all build against live with 0 squares changed.
+
+## 2026-12-10 13:31: name clashes fixed, Northern Outpost quests (LIVE, restart from host)
+
+- Mobs renamed with tools/server/rename_mob.py (new: spec JSON, moves
+  defMobs/<old>, renames mobs records; merges when the new def exists and
+  is identical; backup backups/rename-mob-20261210-133116):
+  - thief -> henchman (143, Trank's gang 400-450 x 25-75; Trank calls
+    them his henchmen). The 23 "thief" props stay thieves.
+  - prisoner -> convict (18, DraN's prison ~800,800). The 15 "prisoner"
+    props at Firetown's rift camp stay.
+  - couch -> haunted couch (62, 4000 HP, the gloom/plenton area ~210,900).
+    Couch props stay furniture.
+  - Black dog merged into black dog (57 spawns; identical defs;
+    defMobs/Black dog removed). Quest kills already matched both (case is
+    ignored). spawns.mjs uses 'black dog' now.
+- Prop Dark Fairy (425,400, a figure in the souvenir shop) -> Dark Fairy
+  Figurine (rename_npc.py; backup backups/rename-npc-20261210-133116).
+- npcoutfits.js: henchmen dress as thieves, convicts as prisoners.
+- Northern Outpost quests (northernoutpost.mjs, installed --force: the
+  talk files were the plan's own, no god edits): no_wolves (Brask, 6 frost
+  wolves, iron gloves), no_bears (Brask, 2 frost bears + a frost pelt to
+  Sigrun, iron helmet), no_bones (Halla, the north-western shore 1446,48,
+  2 ice skeletons, word to Vane, steel helmet). Vane's last line hints at
+  a name, no answer (keep the mystery).
+- ~/DuskRPG commit 65b42e2.

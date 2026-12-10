@@ -1,7 +1,14 @@
 // The Northern Outpost: a stone fort on the snowfield at the top of the
 // world, south of flan's "Northern Outpost" sign (1496,54). Built by
 // tools/world/city.mjs. Garrisoned 2026-11-26: the King's soldiers, two
-// shops, rumours only (no quests). Snow creatures 2026-12-05 (below).
+// shops. Snow creatures 2026-12-05 (below). Quests 2026-12-10, each
+// needing the one before (God tab quest wizard shape, js/quests.js):
+//   1 Wolves at the Wall   Sergeant Brask: 6 frost wolves
+//   2 Bear Weather         Sergeant Brask: 2 frost bears, a frost pelt
+//                          (the bears' 40% drop) for Quartermaster Sigrun
+//   3 Old Armour           Scout Halla: the north-western shore (1446,48),
+//                          2 ice skeletons, then word to Knight-Commander Vane
+//                          (a rumour of whose they are; no answer)
 //
 //   the fort's walls                          1494-1524, 57-77
 //   the gate, in the north wall, facing the sign   1509,57
@@ -37,10 +44,83 @@
 // It may build over the snow (109, with rocks 58 and stony ground 122)
 // and the first version's tiles. The Skeleton knights and Water Shades at
 // 1513-1514, 41-48 are outside it, to the north-east, and stay.
+import { newQuest, newStep, mergeQuest, questDepth } from '../../../js/quests.js';
+
 const SNOW = 109;
 const OLD_FORT = [59, 58, 62, 63, 40, 24, 23, 20, 158, 159];
 const VANE = 'Knight-Commander Vane', BRASK = 'Sergeant Brask', SIGRUN = 'Quartermaster Sigrun';
 const TOLK = 'Armourer Tolk', HALLA = 'Scout Halla', GUARD = 'Fort Guard', SOLDIER = 'Fort Soldier';
+
+const quest = (id, fields, steps) => {
+  const q = newQuest(id);
+  Object.assign(q, fields, { offer: { ...q.offer, ...fields.offer }, reward: { ...q.reward, ...fields.reward } });
+  q.steps = steps.map(([kind, npc, s]) => ({ ...newStep(kind, npc), ...s }));
+  return q;
+};
+const SHORE = [1446, 48];
+
+const QUESTS = [
+  quest('no_wolves', {
+    title: 'Wolves at the Wall',
+    giver: BRASK,
+    offer: {
+      says: 'Wolves keep sniffing at the gate. Go out and thin them.',
+      accept: 'I will go',
+      acceptReply: 'Packs west, south and east. Six will do.',
+      decline: 'Not now',
+      declineReply: 'Then stay out of the drill line.',
+    },
+    reminder: 'Six frost wolves. West, south or east of the fort.',
+    reward: { gold: 50, exp: 120, items: ['iron gloves'], says: 'Gloves. Cold hands drop swords.' },
+    after: 'Wolves come back. So do you, I hope.',
+  }, [
+    ['kill', '', { mob: 'frost wolf', count: 6, what: 'frost wolves slain', journal: 'Kill 6 frost wolves on the snow round the Northern Outpost.' }],
+    ['talk', BRASK, { says: 'Back. All your fingers?', answer: 'Six wolves down', reply: 'Good. The gate will be quieter tonight.', journal: 'Tell Sergeant Brask the wolves are thinned.' }],
+  ]),
+
+  quest('no_bears', {
+    title: 'Bear Weather',
+    giver: BRASK,
+    requires: 'no_wolves',
+    offer: {
+      says: 'Frost bears are coming closer. And Sigrun wants a pelt for the barracks.',
+      accept: 'I will hunt them',
+      acceptReply: 'Two bears, one good pelt. They range alone, far out.',
+      decline: 'Not now',
+      declineReply: 'Fair. They\'re big.',
+    },
+    reminder: 'Two frost bears, and a pelt for Sigrun. They range alone, far out.',
+    reward: { gold: 80, exp: 220, items: ['iron helmet'], says: 'Wear this. Bears go for the head.' },
+    after: 'The barracks are warmer for it.',
+  }, [
+    ['kill', '', { mob: 'frost bear', count: 2, what: 'frost bears slain', journal: 'Kill 2 frost bears. They range alone, far out on the snow.' }],
+    ['bring', SIGRUN, { item: 'frost pelt', take: true, says: 'Brask said you might bring me something.', answer: 'A frost pelt', reply: 'Thick. The barracks will thank you.', journal: 'Bring a frost pelt to Quartermaster Sigrun. The bears sometimes drop one.' }],
+    ['talk', BRASK, { says: 'Well?', answer: 'Two bears, one pelt', reply: 'Not bad. Not bad at all.', journal: 'Tell Sergeant Brask the bears are dealt with.' }],
+  ]),
+
+  quest('no_bones', {
+    title: 'Old Armour',
+    giver: HALLA,
+    requires: 'no_bears',
+    offer: {
+      says: 'More of them now. Bones in armour, on the far shore north-west.',
+      accept: 'I will look',
+      acceptReply: 'Follow the shore west. Don\'t get caught alone.',
+      decline: 'Not now',
+      declineReply: 'They aren\'t going anywhere. That\'s the trouble.',
+    },
+    reminder: 'The far shore, north-west of the fort. Bones in armour.',
+    reward: { gold: 120, exp: 350, items: ['steel helmet'], says: 'Take this. You\'ve earned it.' },
+    after: 'Keep your eyes on the ice.',
+  }, [
+    ['place', '', { x: SHORE[0], y: SHORE[1], radius: 4, what: 'the north-western shore', arrive: 'Frost-rimed bones lie on the stones. Some of them are standing up.', journal: 'Go to the far shore north-west of the Northern Outpost.' }],
+    ['kill', '', { mob: 'ice skeleton', count: 2, what: 'ice skeletons broken', journal: 'Break 2 ice skeletons on the north-western shore.' }],
+    ['talk', VANE, { says: 'Halla says you went to the shore. What walks there?', answer: 'Skeletons, in old armour', reply: 'Old armour, old crowns. I\'ve heard a name I won\'t say out here.', journal: 'Tell Knight-Commander Vane what walks on the shore.' }],
+  ]),
+];
+const depths = {};
+for (const q of QUESTS) depths[q.id] = q.depth = questDepth(q, (id) => depths[id]);
+const withQuests = (name, dlg) => QUESTS.reduce((d, q) => mergeQuest(d, q, name), dlg);
 
 const ask = (label, reply) => ({ label, reply, effects: [] });
 const bye = ask('Farewell', 'Keep warm.');
@@ -132,13 +212,13 @@ export default {
 
     // The garrison.
     const npc = (name, look, desc, x, y, dlg) => p.npc({ name, look, desc, x: x - 1494, y: y - 53, dlg });
-    npc(VANE, 'Royal Guard', 'Knight-Commander Vane, grey at the temples, a fur over his plate.', 1511, 71, VANE_DLG);
-    npc(BRASK, 'Guard', 'Sergeant Brask, broad as a door, breath steaming.', 1511, 62, BRASK_DLG);
-    npc(SIGRUN, 'Villager Woman', 'Quartermaster Sigrun, a tally slate in her mittened hand.', 1516, 62, SIGRUN_DLG);
+    npc(VANE, 'Royal Guard', 'Knight-Commander Vane, grey at the temples, a fur over his plate.', 1511, 71, withQuests(VANE, VANE_DLG));
+    npc(BRASK, 'Guard', 'Sergeant Brask, broad as a door, breath steaming.', 1511, 62, withQuests(BRASK, BRASK_DLG));
+    npc(SIGRUN, 'Villager Woman', 'Quartermaster Sigrun, a tally slate in her mittened hand.', 1516, 62, withQuests(SIGRUN, SIGRUN_DLG));
     p.merchant(...at(1516, 63), ['ale', 'water', 'sandwich', 'full waterskin', 'minor healing potion', 'healing potion'], 'Sigrun\'s Stores');
     npc(TOLK, 'Villager Man', 'Armourer Tolk, soot to the elbows, the only warm man in the fort.', 1519, 64, TOLK_DLG);
     p.merchant(...at(1518, 64), ['short sword', 'iron sword', 'war axe', 'bronze shield', 'iron shield', 'bronze helmet', 'bronze suit', 'leather gloves', 'leather leggings'], 'Tolk\'s Forge');
-    npc(HALLA, 'Woman', 'Scout Halla, white furs over leather, eyes on the horizon.', 1512, 55, HALLA_DLG);
+    npc(HALLA, 'Woman', 'Scout Halla, white furs over leather, eyes on the horizon.', 1512, 55, withQuests(HALLA, HALLA_DLG));
     npc(GUARD, 'Guard', 'A soldier of the Northern Outpost, frost in his beard.', 1508, 58, GUARD_DLG);
     p.prop(GUARD, ...at(1510, 58));
     npc(SOLDIER, 'Guard', 'A soldier of the Northern Outpost, off duty and cold anyway.', 1501, 64, SOLDIER_DLG);
@@ -148,5 +228,7 @@ export default {
     for (const [x, y] of [[1470, 58], [1472, 60], [1469, 62], [1489, 92], [1487, 90], [1491, 90], [1540, 45], [1543, 47], [1541, 49]]) p.mob('frost wolf', 1, ...at(x, y));
     for (const [x, y] of [[1475, 49], [1550, 55], [1452, 105]]) p.mob('frost bear', 1, ...at(x, y));
     for (const [x, y] of [[1445, 47], [1448, 49]]) p.mob('ice skeleton', 1, ...at(x, y));
+
+    for (const q of QUESTS) p.quest(q);
   },
 };

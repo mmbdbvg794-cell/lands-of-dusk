@@ -201,3 +201,7 @@ assert.ok(!names(npcOutfit('executioner')).includes('legs-plate'), 'plain execut
 assert.equal(npcOutfit('vampire').layers.find(([l]) => l === 'npc-cloak-trim')[1], '#7a1018', 'blood-red lining');
 for (const n of ['beholder', 'Ash-Sworn Breaker']) assert.equal(npcOutfit(n), null, `${n}: left as it is`);
 console.log('npc outfit tests passed');
+// Renamed monsters keep their looks (2026-12-10): Trank's henchmen dress as thieves, convicts as prisoners.
+assert.ok(names(npcOutfit('henchman')).includes('npc-hood'), 'henchman: hood');
+assert.deepEqual(names(npcOutfit('convict')).sort(), names(npcOutfit('prisoner')).sort(), 'convict: a prisoner');
+assert.equal(npcOutfit('haunted couch'), null, 'haunted couch: not a person');
